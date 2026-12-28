@@ -12,6 +12,18 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestTextFormatterTrace(t *testing.T) {
+	var buf bytes.Buffer
+	NewTextFormatter("worker").Format(&buf, LevelTrace, "ready", nil)
+	want := Separator + KeyMap.PID + AssignmentChar + pidStr +
+		Separator + KeyMap.Name + AssignmentChar + "worker" +
+		Separator + KeyMap.Level + AssignmentChar + LevelMap[LevelTrace] +
+		Separator + KeyMap.Message + AssignmentChar + "ready\n"
+	if !strings.HasSuffix(buf.String(), want) {
+		t.Errorf("expected trace suffix %q, got %q", want, buf.String())
+	}
+}
+
 func processEnv() {
 	ProcessEnv(readFromEnviron())
 }
