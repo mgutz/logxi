@@ -50,6 +50,7 @@ func NewTextFormatter(name string) *TextFormatter {
 		return buf.String()
 	}
 	itoaLevelMap := map[int]string{
+		LevelTrace: buildKV(LevelMap[LevelTrace]),
 		LevelDebug: buildKV(LevelMap[LevelDebug]),
 		LevelWarn:  buildKV(LevelMap[LevelWarn]),
 		LevelInfo:  buildKV(LevelMap[LevelInfo]),
